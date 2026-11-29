@@ -955,11 +955,9 @@ main:focus {
 
 @media (max-width: 480px) {
   .product-intro__copy .eyebrow {
-    flex-wrap: nowrap;
     gap: 6px;
     font-size: 0.64rem;
     letter-spacing: 0.08em;
-    white-space: nowrap;
   }
 
   .product-intro__copy .eyebrow::before {
@@ -2066,7 +2064,7 @@ main:focus {
 
 @media (max-width: 860px) {
   .story__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
 }

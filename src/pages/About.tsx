@@ -28,6 +28,9 @@ const story = [
 const storyClosing =
   'For us, SoLeaf represents more than a technology project. It represents our commitment to applying what we’ve learnt to challenges worth solving.';
 
+const showValues = false;
+const showApproach = false;
+
 const values = [
   { icon: Sprout, title: 'Farm-first', text: 'We start from the realities of agricultural businesses — their time, budgets and ways of working.' },
   { icon: Lightbulb, title: 'Practical', text: 'We favour technology that is useful today over complexity that looks impressive but goes unused.' },
@@ -97,11 +100,11 @@ export default function About() {
             {story.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <blockquote className="story__quote">
-              <p>{storyClosing}</p>
-              <footer>- The founders of SoLeaf</footer>
-            </blockquote>
           </div>
+          <blockquote className="story__quote">
+            <p>{storyClosing}</p>
+            <footer>- The founders of SoLeaf</footer>
+          </blockquote>
         </div>
       </Section>
 
@@ -147,20 +150,22 @@ export default function About() {
       </Section>
 
       {/* Values */}
-      <Section tone="ivory" labelledBy="values-title">
-        <SectionHeading id="values-title" eyebrow="Our values" title="What guides how we build." />
-        <ul className="values" role="list">
-          {values.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="value reveal" style={{ ['--delay' as string]: `${i * 60}ms` }}>
-              <span className="value__icon">
-                <Icon size={20} aria-hidden />
-              </span>
-              <h3 className="value__title">{title}</h3>
-              <p className="value__text">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {showValues && (
+        <Section tone="ivory" labelledBy="values-title">
+          <SectionHeading id="values-title" eyebrow="Our values" title="What guides how we build." />
+          <ul className="values" role="list">
+            {values.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} className="value reveal" style={{ ['--delay' as string]: `${i * 60}ms` }}>
+                <span className="value__icon">
+                  <Icon size={20} aria-hidden />
+                </span>
+                <h3 className="value__title">{title}</h3>
+                <p className="value__text">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       {/* Why agriculture */}
       <Section tone="white" labelledBy="why-title">
@@ -185,45 +190,47 @@ export default function About() {
       </Section>
 
       {/* Approach + responsible AI */}
-      <Section tone="ivory" labelledBy="approach-title">
-        <div className="two-col">
-          <div className="reveal">
-            <p className="eyebrow">Our approach to innovation</p>
-            <h2 id="approach-title" className="h3">
-              Learn, prototype, validate, refine.
-            </h2>
-            <ol className="approach-list" role="list">
-              {approach.map((a, i) => (
-                <li key={a.title}>
-                  <span aria-hidden>{i + 1}</span>
-                  <div>
-                    <strong>{a.title}</strong>
-                    <p>{a.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+      {showApproach && (
+        <Section tone="ivory" labelledBy="approach-title">
+          <div className="two-col">
+            <div className="reveal">
+              <p className="eyebrow">Our approach to innovation</p>
+              <h2 id="approach-title" className="h3">
+                Learn, prototype, validate, refine.
+              </h2>
+              <ol className="approach-list" role="list">
+                {approach.map((a, i) => (
+                  <li key={a.title}>
+                    <span aria-hidden>{i + 1}</span>
+                    <div>
+                      <strong>{a.title}</strong>
+                      <p>{a.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="reveal responsible-card">
+              <span className="icon-chip">
+                <ShieldCheck size={20} aria-hidden />
+              </span>
+              <h2 className="h3">Responsible AI</h2>
+              <p>
+                Our AI is designed to assist farm staff, not to replace their judgement. Suggestions are explained,
+                editable and acted on only with approval. AI does not set prices, make production decisions or share
+                customer data on its own.
+              </p>
+              <p>
+                We aim to collect only the data that is needed, protect it appropriately, and be open about the limits
+                of our models.
+              </p>
+            </div>
           </div>
-          <div className="reveal responsible-card">
-            <span className="icon-chip">
-              <ShieldCheck size={20} aria-hidden />
-            </span>
-            <h2 className="h3">Responsible AI</h2>
-            <p>
-              Our AI is designed to assist farm staff, not to replace their judgement. Suggestions are explained,
-              editable and acted on only with approval. AI does not set prices, make production decisions or share
-              customer data on its own.
-            </p>
-            <p>
-              We aim to collect only the data that is needed, protect it appropriately, and be open about the limits
-              of our models.
-            </p>
-          </div>
-        </div>
-      </Section>
+        </Section>
+      )}
 
       {/* Our journey */}
-      <Section tone="white" labelledBy="journey-title" className="section--tight">
+      <Section tone="white" labelledBy="journey-title" className="section--tight section--journey">
         <SectionHeading
           id="journey-title"
           eyebrow="Our journey"

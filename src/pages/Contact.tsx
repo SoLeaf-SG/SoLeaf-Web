@@ -8,6 +8,8 @@ import { media } from '../data/media';
 import { pages } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
 
+const showAudiences = false;
+
 const audiences = [
   { icon: Sprout, title: 'Farms and agricultural businesses', text: 'Share how you handle customer enquiries, stock and orders.' },
   { icon: Cpu, title: 'Technology collaborators', text: 'Get in touch about software, data and messaging integrations.' },
@@ -27,22 +29,24 @@ export default function Contact() {
         media={media.contact}
       />
 
-      <Section tone="white" labelledBy="audiences-title" className="section--tight">
-        <h2 id="audiences-title" className="h3 audiences__title reveal">
-          Who we would like to work with
-        </h2>
-        <ul className="audience-grid" role="list">
-          {audiences.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="audience reveal" style={{ ['--delay' as string]: `${i * 50}ms` }}>
-              <span className="audience__icon">
-                <Icon size={22} aria-hidden />
-              </span>
-              <strong>{title}</strong>
-              <span>{text}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {showAudiences && (
+        <Section tone="white" labelledBy="audiences-title" className="section--tight">
+          <h2 id="audiences-title" className="h3 audiences__title reveal">
+            Who we would like to work with
+          </h2>
+          <ul className="audience-grid" role="list">
+            {audiences.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} className="audience reveal" style={{ ['--delay' as string]: `${i * 50}ms` }}>
+                <span className="audience__icon">
+                  <Icon size={22} aria-hidden />
+                </span>
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <Section tone="ivory" labelledBy="enquiry-title">
         <div className="contact-layout">

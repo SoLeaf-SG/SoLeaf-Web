@@ -4,12 +4,11 @@ import { company } from '../data/company';
 import { navItems } from '../data/navigation';
 import { ExternalLink } from './ExternalLink';
 import { Logo } from './Logo';
-import { SocialLinks } from './SocialLinks';
 import { InstagramIcon, LinkedInIcon } from './Icons';
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const { email, phone, address, uen } = company.contact;
+  const { email, phone, address } = company.contact;
 
   return (
     <footer className="site-footer">
@@ -20,7 +19,6 @@ export function Footer() {
             <p className="site-footer__about">
               {company.description}
             </p>
-            <SocialLinks tone="dark" include={['linkedin', 'instagram', 'github']} />
           </div>
 
           <nav className="site-footer__col" aria-label="Company">
@@ -79,13 +77,6 @@ export function Footer() {
             </ul>
             {address && <address className="site-footer__address">{address}</address>}
           </div>
-        </div>
-
-        <div className="site-footer__legal-block">
-          <p className="site-footer__entity">
-            <strong>{company.brandName}</strong> is registered in {company.country} as a {company.entityType.toLowerCase()}.
-            {uen && <> UEN: {uen}</>}
-          </p>
         </div>
 
         <div className="site-footer__bottom">

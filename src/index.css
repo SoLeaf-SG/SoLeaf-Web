@@ -3854,20 +3854,6 @@ main:focus {
   margin-top: 12px;
 }
 
-.site-footer__legal-block {
-  padding: 22px 0;
-  border-top: 1px solid rgba(247, 248, 243, 0.1);
-}
-
-.site-footer__entity {
-  margin: 0;
-  font-size: 0.88rem;
-}
-
-.site-footer__entity strong {
-  color: var(--text-on-dark);
-}
-
 .site-footer__bottom {
   display: flex;
   align-items: center;

@@ -147,4 +147,4 @@ export function mailtoHref(subject?: string, body?: string): string | null {
 }
 
 /** Public URL for the MEOD Farm prototype. */
-export const MEOD_PROTOTYPE_URL = 'https://tyllage.github.io/Tyllage-MEOD-Vibecode/';
+export const MEOD_PROTOTYPE_URL = 'https://soleaf-sg.github.io/SoLeaf-MEOD-Vibecode/';

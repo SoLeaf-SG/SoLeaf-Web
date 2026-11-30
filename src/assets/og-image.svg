@@ -1,28 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <radialGradient id="glow" cx="0.95" cy="0.05" r="0.75">
-      <stop offset="0" stop-color="#A9C4AE" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#A9C4AE" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="0" cy="1" r="0.7">
-      <stop offset="0" stop-color="#2D6A4F" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#2D6A4F" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="#102D24"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect width="1200" height="630" fill="url(#glow2)"/>
-  <g fill="none" stroke="#A9C4AE" stroke-width="1.2">
-    <path d="M-40 430 C 300 270, 700 490, 1240 310" opacity="0.10"/>
-    <path d="M-40 472 C 300 312, 700 532, 1240 352" opacity="0.14"/>
-    <path d="M-40 514 C 300 354, 700 574, 1240 394" opacity="0.18"/>
-    <path d="M-40 556 C 300 396, 700 616, 1240 436" opacity="0.22"/>
-    <path d="M-40 598 C 300 438, 700 658, 1240 478" opacity="0.18"/>
-  </g>
-  <!-- Ivory disc; the official logo is composited on top by scripts/generate-og-image.mjs -->
-  <circle cx="141" cy="141" r="45" fill="#F7F8F3"/>
-  <text x="206" y="157" font-family="Manrope, Inter, Segoe UI, Arial, sans-serif" font-size="46" font-weight="800" fill="#F7F8F3" letter-spacing="-1.5">Tyllage LLP</text>
-  <text x="96" y="330" font-family="Manrope, Inter, Segoe UI, Arial, sans-serif" font-size="80" font-weight="800" fill="#F7F8F3" letter-spacing="-2.5">Software for the</text>
-  <text x="96" y="420" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-style="italic" fill="#A9C4AE" letter-spacing="-1.5">business of farming.</text>
-  <text x="96" y="520" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="500" fill="#F7F8F3" fill-opacity="0.8">Singapore AgriTech software company</text>
+  <rect width="1200" height="630" fill="#F7F8F0"/>
+
+  <!-- The renderer places the official transparent logo in the top-left. -->
+  <text x="72" y="285" fill="#173D32" font-family="Segoe UI, Arial, sans-serif" font-size="70" font-weight="700" letter-spacing="-2.8">Connecting farms</text>
+  <text x="71" y="382" fill="#397154" font-family="Georgia, serif" font-size="90" font-style="italic" letter-spacing="-3">with buyers.</text>
+  <path d="M72 465 H628" stroke="#A8BCA8" stroke-width="2"/>
+  <text x="72" y="517" fill="#385747" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600">AgriTech software from Singapore</text>
 </svg>

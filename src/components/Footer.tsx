@@ -4,7 +4,7 @@ import { company } from '../data/company';
 import { navItems } from '../data/navigation';
 import { ExternalLink } from './ExternalLink';
 import { Logo } from './Logo';
-import { InstagramIcon, LinkedInIcon } from './Icons';
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from './Icons';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -66,6 +66,13 @@ export function Footer() {
                 <li>
                   <ExternalLink href={company.social.instagram}>
                     <InstagramIcon size={16} /> Instagram
+                  </ExternalLink>
+                </li>
+              )}
+              {company.social.github && (
+                <li>
+                  <ExternalLink href={company.social.github}>
+                    <GitHubIcon size={16} /> GitHub
                   </ExternalLink>
                 </li>
               )}

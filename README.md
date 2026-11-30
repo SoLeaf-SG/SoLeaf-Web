@@ -1,6 +1,6 @@
 # SoLeaf — Corporate Website
 
-The official corporate website of **SoLeaf LLP** (UEN T26LL1129K) is [tyllage.com](https://soleafsg.com).
+The official corporate website of **SoLeaf LLP** (UEN T26LL1129K) is [soleafsg.com](https://soleafsg.com).
 SoLeaf is a Singapore-registered AgriTech software company established in October 2026.
 Its mission is to make the commercial side of farming easier to manage with practical software.
 
@@ -175,11 +175,9 @@ another real facility. Use MEOD photographs and branding only with permission.
 
 ## Domain
 
-The official website and production canonical domain are **https://tyllage.com**. The build uses it
-for canonical URLs, Open Graph metadata, structured data, `robots.txt` and `sitemap.xml`.
-`VITE_SITE_URL` can override the URL for local or temporary builds. CI pins the official canonical
-domain. The CloudFront Function contains a redirect for the intended `www.tyllage.com` alias.
-Verify DNS, certificate coverage and the deployed redirect separately.
+The public website is **https://soleafsg.com**. Builds use `VITE_SITE_URL` for canonical URLs,
+Open Graph metadata, structured data, `robots.txt` and `sitemap.xml`. Check the build fallback,
+the production workflow and the CloudFront redirect configuration before changing the canonical domain.
 
 ---
 
@@ -282,8 +280,8 @@ All custom CSS lives in `src/index.css`. No CSS framework is used.
 The build output in `dist/` is a set of static files:
 
 ```
-dist/index.html            → https://tyllage.com/
-dist/about/index.html      → https://tyllage.com/about
+dist/index.html            → https://soleafsg.com/
+dist/about/index.html      → https://soleafsg.com/about
 dist/404.html              → served for unknown URLs
 dist/assets/*              → fingerprinted JS/CSS (safe to cache for a year)
 dist/images/scenes/*.svg   → illustrated scenes
@@ -293,9 +291,9 @@ dist/images/scenes/*.svg   → illustrated scenes
 
 Verify the live distribution, certificate, DNS and alias before changing a deployment.
 
-1. **S3 bucket** (e.g. `tyllage-website`): Block Public Access **on**, static website hosting **off**.
+1. **S3 bucket** (e.g. `soleaf-website`): Block Public Access **on**, static website hosting **off**.
    CloudFront reads from it privately.
-2. **ACM certificate** in **us-east-1** for `tyllage.com` and `www.tyllage.com` (DNS validation).
+2. **ACM certificate** in **us-east-1** for `soleafsg.com` and `www.soleafsg.com` (DNS validation).
 3. **CloudFront Function:** create one from `infra/cloudfront-url-rewrite.js` (runtime
    `cloudfront-js-2.0`) and publish it. It rewrites `/about` → `/about/index.html` and redirects
    `www` to the apex domain.
@@ -306,12 +304,12 @@ Verify the live distribution, certificate, DNS and alias before changing a deplo
    - Cache policy: *CachingOptimized*. Compression: on.
    - Function association: the function from step 3 on **Viewer request**.
    - Default root object: `index.html`.
-   - Alternate domain names: `tyllage.com`, `www.tyllage.com`, with the ACM certificate.
+   - Alternate domain names: `soleafsg.com`, `www.soleafsg.com`, with the ACM certificate.
    - Custom error responses: **403 → `/404.html` (response code 404)** and **404 → `/404.html`
      (response code 404)**. Without `s3:ListBucket`, S3 returns 403 for missing objects.
    - Recommended: attach the managed *SecurityHeadersPolicy* response headers policy (HSTS,
      `X-Content-Type-Options`, frame options, referrer policy).
-5. **DNS:** point `tyllage.com` and `www.tyllage.com` at the distribution (Route 53 alias A/AAAA
+5. **DNS:** point `soleafsg.com` and `www.soleafsg.com` at the distribution (Route 53 alias A/AAAA
    records, or CNAME/ALIAS at your DNS provider).
 
 ### GitHub Actions (OIDC, no stored AWS keys)
@@ -326,8 +324,8 @@ Verify the live distribution, certificate, DNS and alias before changing a deplo
 1. In IAM, add GitHub's OIDC identity provider (`token.actions.githubusercontent.com`) with the
    audience `sts.amazonaws.com`.
 2. Create a role that trusts it, restricted to this repository's `main` branch:
-   `"token.actions.githubusercontent.com:sub": "repo:Tyllage/Tyllage-Web:ref:refs/heads/main"`
-   (or `repo:Tyllage/Tyllage-Web:environment:production`).
+   `"token.actions.githubusercontent.com:sub": "repo:SoLeaf-SG/SoLeaf-Web:ref:refs/heads/main"`
+   (or `repo:SoLeaf-SG/SoLeaf-Web:environment:production`).
 3. Give the role least-privilege permissions: `s3:ListBucket` on the bucket,
    `s3:PutObject` and `s3:DeleteObject` on `bucket/*`, and `cloudfront:CreateInvalidation` on the
    distribution.

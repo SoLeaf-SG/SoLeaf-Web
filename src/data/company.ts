@@ -115,7 +115,7 @@ export const company = {
   countryCode: 'SG',
   entityType: 'Limited Liability Partnership',
   siteUrl,
-  logo: '/logo/2.png',
+  logo: '/logo/3.png',
   description: 'SoLeaf is a Singapore-registered AgriTech software company developing tools for agricultural businesses.',
   social,
   contact,

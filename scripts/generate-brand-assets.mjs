@@ -1,5 +1,5 @@
 /**
- * Generates web-sized derivatives of the official logo (public/logo/2.png).
+ * Generates web-sized derivatives of the official logo (public/logo/3.png).
  * The original file is never modified. Run with `npm run brand-assets`
  * after replacing the logo.
  */
@@ -8,18 +8,18 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const source = path.join(root, 'public', 'logo', '2.png');
+const source = path.join(root, 'public', 'logo', '3.png');
 const out = (name) => path.join(root, 'public', 'logo', name);
 
 const jobs = [
   // Header / footer mark (rendered at 40–48px; 2× and 3× for high-DPI screens).
-  ...[96, 144].map((size) => ({ size, file: `tyllage-logo-${size}.webp`, format: 'webp' })),
-  { size: 144, file: 'tyllage-logo-144.png', format: 'png' },
+  ...[96, 144].map((size) => ({ size, file: `soleaf-logo-${size}.webp`, format: 'webp' })),
+  { size: 144, file: 'soleaf-logo-144.png', format: 'png' },
   // Favicons and home-screen icon.
   { size: 32, file: 'favicon-32.png', format: 'png' },
   { size: 48, file: 'favicon-48.png', format: 'png' },
   { size: 180, file: 'apple-touch-icon.png', format: 'png', background: '#F7F8F3', padding: 14 },
-  { size: 512, file: 'tyllage-logo-512.png', format: 'png' },
+  { size: 512, file: 'soleaf-logo-512.png', format: 'png' },
 ];
 
 for (const { size, file, format, background, padding = 0 } of jobs) {

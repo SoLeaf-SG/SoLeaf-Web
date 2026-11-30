@@ -19,20 +19,16 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
 
   return (
     <Link to="/" className={className} aria-label={`${company.brandName} — home`} onClick={handleClick}>
-      <span className="logo" aria-hidden="true">
-        <span className="logo__mark">
-          <img
-            src={company.logo}
-            srcSet="/logo/tyllage-logo-96.webp 96w, /logo/tyllage-logo-144.webp 144w"
-            sizes="48px"
-            width={48}
-            height={48}
-            alt=""
-            decoding="async"
-          />
-        </span>
-        <span className="logo__word" />
-      </span>
+      <img
+        className="logo"
+        src={company.logo}
+        srcSet="/logo/soleaf-logo-96.webp 96w, /logo/soleaf-logo-144.webp 144w"
+        sizes="60px"
+        width={60}
+        height={60}
+        alt=""
+        decoding="async"
+      />
     </Link>
   );
 }

@@ -1,6 +1,6 @@
 /**
  * Renders src/assets/og-image.svg to public/images/og-image.png (1200×630)
- * and places the official logo (public/logo/2.png) on the ivory disc.
+ * and places the official logo (public/logo/3.png) on the ivory disc.
  * Social platforms do not accept SVG Open Graph images, so a PNG is committed.
  * Run with `npm run og-image` after editing the SVG or replacing the logo.
  */
@@ -10,7 +10,7 @@ import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const input = path.join(root, 'src', 'assets', 'og-image.svg');
-const logo = path.join(root, 'public', 'logo', '2.png');
+const logo = path.join(root, 'public', 'logo', '3.png');
 const output = path.join(root, 'public', 'images', 'og-image.png');
 
 const LOGO_SIZE = 80;

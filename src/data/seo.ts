@@ -79,7 +79,7 @@ export function organizationJsonLd() {
     name: company.brandName,
     legalName: company.legalName,
     url: `${company.siteUrl}/`,
-    logo: `${company.siteUrl}/logo/tyllage-logo-512.png`,
+    logo: `${company.siteUrl}/logo/soleaf-logo-512.png`,
     description: company.description,
     owns: {
       '@type': 'Product',

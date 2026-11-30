@@ -10,7 +10,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const overHero = pathname === '/' && !scrolled && !open;
 
   useEffect(() => {
     setOpen(false);
@@ -46,7 +45,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}${overHero ? ' is-over-hero' : ''}`}
+      className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}
     >
       <div className="container site-header__inner">
         <Logo className="site-header__brand" onClick={() => setOpen(false)} />
@@ -74,10 +73,9 @@ export function Navbar() {
         <div className="site-header__actions">
           <SocialLinks
             className="site-header__social"
-            tone={overHero ? 'hero' : 'light'}
             include={['linkedin', 'instagram']}
           />
-          <Link to="/contact" className={`btn btn--sm site-header__cta ${overHero ? 'btn--sage' : 'btn--primary'}`}>
+          <Link to="/contact" className="btn btn--sm site-header__cta btn--primary">
             Contact SoLeaf
           </Link>
           <button

@@ -66,7 +66,7 @@ npm run dev          # http://localhost:5173
 | `npm run build` | Typecheck → client build → SSR build → prerender all pages into `dist/`. |
 | `npm run preview` | Serve `dist/` locally with the same clean-URL rules as CloudFront. |
 | `npm run og-image` | Re-render `public/images/og-image.png` from `src/assets/og-image.svg` and the official logo. |
-| `npm run brand-assets` | Regenerate the web-sized logo and favicon files from `public/logo/2.png`. |
+| `npm run brand-assets` | Regenerate the web-sized logo and favicon files from `public/logo/3.png`. |
 
 Before pushing, run `npm run lint` and `npm run build`. CI runs the same checks on every pull request
 and every push to `main`.
@@ -145,10 +145,9 @@ credibility with farms, partners and innovation audiences depends on it.
 
 ### Logo
 
-The current logo asset is `public/logo/2.png` and still carries the previous wordmark. The site uses
-small derivatives for speed (`soleaf-logo-96.webp`, favicons, `apple-touch-icon.png`)
-and keeps `/logo/2.png` as the fallback. It is shown at 44 px directly on the background, on light and
-dark sections alike. After replacing the logo, run `npm run brand-assets` and `npm run og-image`.
+The current logo asset is `public/logo/3.png`. The site uses optimised WebP variants in the header
+and footer and keeps `/logo/3.png` as the fallback. After replacing the logo, run
+`npm run brand-assets` and `npm run og-image`.
 
 ### Photography and illustrations
 

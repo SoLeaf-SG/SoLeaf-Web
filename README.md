@@ -1,6 +1,6 @@
 # SoLeaf — Corporate Website
 
-The official corporate website of **SoLeaf LLP** (UEN T26LL1129K) is [tyllage.com](https://tyllage.com).
+The official corporate website of **SoLeaf LLP** (UEN T26LL1129K) is [tyllage.com](https://soleafsg.com).
 SoLeaf is a Singapore-registered AgriTech software company established in October 2026.
 Its mission is to make the commercial side of farming easier to manage with practical software.
 
